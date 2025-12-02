@@ -154,6 +154,13 @@ function M.parse_remote_url(remote_url)
             remote_url = remote_url:gsub("git@ssh%.", "https://")
         elseif string.find(remote_url, "ssh://", 0, true) then
             remote_url = remote_url:gsub("ssh://", "https://")
+        elseif string.find(remote_url, "^git@[^:]+:") then
+            -- in case we have to match groups, the colon ":" after the domain
+            -- has to converted to a slash
+            -- eg.:
+            --    [gitlab] git@gitlab.com:fdroid/fdroiddata.git
+            --    [github] git@github.com:trevorhauter/gitportal.nvim.git
+            remote_url = remote_url:gsub("^git@(.-):", "https://%1/")
         else
             -- Otherwise, just convert the ssh to a URL like normal
             remote_url = remote_url:gsub("git@", "https://")
